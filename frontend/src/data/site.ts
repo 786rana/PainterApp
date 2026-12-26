@@ -10,5 +10,9 @@ export function whatsappQuoteHref(service: string, lang: "en" | "ar") {
         lang === "ar"
             ? `مرحباً، أرغب في الحصول على عرض سعر لخدمة: ${service}`
             : `Hello, I'd like a quote for: ${service}`;
+    return whatsappMessageHref(text);
+}
+
+export function whatsappMessageHref(text: string) {
     return `${SITE.whatsappHref}?text=${encodeURIComponent(text)}`;
 }

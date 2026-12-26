@@ -27,6 +27,7 @@ const Footer = ({ lang }: FooterProps) => {
                     <a href="#services">{isAr ? "الخدمات" : "Services"}</a>
                     <a href="#work">{isAr ? "أعمالنا" : "Our Work"}</a>
                     <a href="#about">{isAr ? "من نحن" : "About"}</a>
+                    <a href="#faq">{isAr ? "الأسئلة الشائعة" : "FAQ"}</a>
                     <a href="#contact">{isAr ? "اتصل بنا" : "Contact"}</a>
                 </div>
 

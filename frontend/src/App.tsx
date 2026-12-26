@@ -4,6 +4,8 @@ import ContactForm from "./components/ContactForm";
 import Navbar from "./components/Navbar";
 import HeroSlider from "./components/HeroSlider";
 import Testimonials from "./components/Testimonials";
+import QuoteRequest from "./components/QuoteRequest";
+import Faq from "./components/Faq";
 import { Helmet } from "react-helmet-async";
 import Footer from "./components/Footer";
 import "./App.css";
@@ -101,12 +103,9 @@ const content = {
         contactLabel: "Get In Touch",
         contactTitle: "Contact Us",
         contactSub: "Available 7 days a week — reach out for a free quotation",
-        ctaTitle: "Need Professional Painting?",
-        ctaSub: "Get your free quotation within 10 minutes via WhatsApp",
         projects: "Projects Completed",
         experience: "Years Experience",
         satisfaction: "Customer Satisfaction",
-        quote: "Get Free Quote",
         whatsapp: "Chat on WhatsApp",
         location: "Riyadh & across Saudi Arabia",
         phone: "Phone",
@@ -130,12 +129,9 @@ const content = {
         contactLabel: "تواصل معنا",
         contactTitle: "اتصل بنا",
         contactSub: "متاحون 7 أيام في الأسبوع — تواصل للحصول على عرض سعر مجاني",
-        ctaTitle: "هل تحتاج خدمة طلاء احترافية؟",
-        ctaSub: "احصل على عرض سعر مجاني خلال 10 دقائق عبر واتساب",
         projects: "مشاريع مكتملة",
         experience: "سنوات خبرة",
         satisfaction: "رضا العملاء",
-        quote: "احصل على عرض سعر",
         whatsapp: "الدردشة عبر واتساب",
         location: "الرياض وجميع أنحاء السعودية",
         phone: "الهاتف",
@@ -257,27 +253,6 @@ const App = () => {
                 </div>
             </section>
 
-            <Testimonials lang={lang} />
-
-            <section className="why-us section" id="about">
-                <div className="container">
-                    <div className="section-header" data-reveal>
-                        <span className="section-label">{t.aboutLabel}</span>
-                        <h2>{t.aboutTitle}</h2>
-                        <p>{t.aboutSub}</p>
-                    </div>
-                    <div className="why-grid">
-                        {whyItems.map((item) => (
-                            <div className="why-card" data-reveal key={item.title.en}>
-                                <div className={`why-icon why-icon--${item.icon}`} aria-hidden="true" />
-                                <h3>{lang === "ar" ? item.title.ar : item.title.en}</h3>
-                                <p>{lang === "ar" ? item.desc.ar : item.desc.en}</p>
-                            </div>
-                        ))}
-                    </div>
-                </div>
-            </section>
-
             <section className="section" id="services">
                 <div className="container">
                     <div className="section-header" data-reveal>
@@ -352,25 +327,6 @@ const App = () => {
                 </div>
             </section>
 
-            <section className="section process" id="process">
-                <div className="container">
-                    <div className="section-header" data-reveal>
-                        <span className="section-label">{t.processLabel}</span>
-                        <h2>{t.processTitle}</h2>
-                        <p>{t.processSub}</p>
-                    </div>
-                    <ol className="steps">
-                        {processSteps.map((step, i) => (
-                            <li className="step" key={step.title.en} data-reveal>
-                                <span className="step-num" aria-hidden="true">{i + 1}</span>
-                                <h3>{isAr ? step.title.ar : step.title.en}</h3>
-                                <p>{isAr ? step.desc.ar : step.desc.en}</p>
-                            </li>
-                        ))}
-                    </ol>
-                </div>
-            </section>
-
             <section className="section dark" id="work">
                 <div className="container">
                     <div className="section-header" data-reveal>
@@ -407,20 +363,49 @@ const App = () => {
                 </div>
             </section>
 
-            <section className="cta">
-                <div className="cta-inner">
-                    <h2>{t.ctaTitle}</h2>
-                    <p>{t.ctaSub}</p>
-                    <a
-                        href={SITE.whatsappHref}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="btn"
-                    >
-                        <WhatsAppIcon /> {t.quote}
-                    </a>
+            <section className="section process" id="process">
+                <div className="container">
+                    <div className="section-header" data-reveal>
+                        <span className="section-label">{t.processLabel}</span>
+                        <h2>{t.processTitle}</h2>
+                        <p>{t.processSub}</p>
+                    </div>
+                    <ol className="steps">
+                        {processSteps.map((step, i) => (
+                            <li className="step" key={step.title.en} data-reveal>
+                                <span className="step-num" aria-hidden="true">{i + 1}</span>
+                                <h3>{isAr ? step.title.ar : step.title.en}</h3>
+                                <p>{isAr ? step.desc.ar : step.desc.en}</p>
+                            </li>
+                        ))}
+                    </ol>
                 </div>
             </section>
+
+            <section className="why-us section" id="about">
+                <div className="container">
+                    <div className="section-header" data-reveal>
+                        <span className="section-label">{t.aboutLabel}</span>
+                        <h2>{t.aboutTitle}</h2>
+                        <p>{t.aboutSub}</p>
+                    </div>
+                    <div className="why-grid">
+                        {whyItems.map((item) => (
+                            <div className="why-card" data-reveal key={item.title.en}>
+                                <div className={`why-icon why-icon--${item.icon}`} aria-hidden="true" />
+                                <h3>{lang === "ar" ? item.title.ar : item.title.en}</h3>
+                                <p>{lang === "ar" ? item.desc.ar : item.desc.en}</p>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            </section>
+
+            <Testimonials lang={lang} />
+
+            <QuoteRequest lang={lang} />
+
+            <Faq lang={lang} />
 
             <section className="section contact" id="contact">
                 <div className="container">
@@ -452,17 +437,6 @@ const App = () => {
                             </a>
                         </div>
                     </div>
-                    <div style={{ textAlign: "center" }}>
-                        <a
-                            href={SITE.whatsappHref}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="whatsapp"
-                        >
-                            <WhatsAppIcon /> {t.whatsapp}
-                        </a>
-                    </div>
-
                     <ContactForm lang={lang} />
                 </div>
             </section>

@@ -39,7 +39,6 @@ body {
 
 h1,
 .section-header h2,
-.cta h2,
 .why-card h3,
 .step h3 {
   font-family: var(--font-display);
@@ -48,8 +47,7 @@ h1,
 }
 
 html[lang="ar"] h1,
-html[lang="ar"] .section-header h2,
-html[lang="ar"] .cta h2 {
+html[lang="ar"] .section-header h2 {
   letter-spacing: 0;
   line-height: 1.35;
 }
@@ -58,8 +56,6 @@ html[lang="ar"] .cta h2 {
 .hero-btn,
 .hero-btn-outline,
 .quote-btn,
-.cta .btn,
-.whatsapp,
 .whatsapp-btn {
   border-radius: 999px;
   min-height: 48px;
@@ -76,12 +72,6 @@ html[lang="ar"] .cta h2 {
 
 .hero-btn-outline {
   padding: 14px 28px;
-}
-
-.cta .btn {
-  background: #fff;
-  color: var(--ink);
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
 }
 
 /* ---------- Navbar: light glass ---------- */
@@ -300,10 +290,6 @@ html[lang="ar"] .cta h2 {
     align-items: stretch;
   }
 
-  .hero-badge {
-    font-size: 12.5px;
-    padding: 7px 14px;
-  }
 }
 
 /* ---------- Stats strip ---------- */
@@ -438,11 +424,6 @@ html[lang="ar"] .cta h2 {
 /* ---------- Gallery, CTA ---------- */
 .gallery-card {
   border-radius: var(--radius-lg);
-}
-
-.cta {
-  padding-block: clamp(64px, 9vw, 100px);
-  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
 }
 
 /* ---------- Process (How it works) ---------- */
@@ -1115,4 +1096,81 @@ html[lang="ar"] .cta h2 {
 
 .danger:hover {
   background: #fef3f2;
+}
+
+/* ---------- Quote request + FAQ ---------- */
+.quote {
+  background: var(--primary-light);
+}
+
+.quote-layout {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
+  gap: clamp(28px, 5vw, 64px);
+  align-items: center;
+}
+
+.quote-intro h2 {
+  font-family: var(--font-display);
+  font-size: clamp(30px, 4.4vw, 46px);
+  color: var(--ink);
+  margin-block: 8px 12px;
+}
+
+.quote-intro p {
+  color: var(--text-muted);
+  line-height: 1.7;
+}
+
+.quote-form {
+  padding: clamp(20px, 4vw, 32px);
+  background: var(--card);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+}
+
+.auth-field select {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+}
+
+.quote-submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.faq {
+  background: var(--card);
+}
+
+.faq-list {
+  max-width: 760px;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.faq-item {
+  border-bottom: 1px solid var(--border);
+}
+
+.faq-item summary {
+  padding-block: 18px;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.faq-item p {
+  padding-bottom: 18px;
+  color: var(--text-muted);
+  line-height: 1.7;
 }
