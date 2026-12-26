@@ -3,7 +3,7 @@ import { useAuth } from "../auth/AuthContext";
 import type { AuthMode } from "./AuthModal";
 import { useActiveSection } from "../hooks/useScrollEffects";
 import { CloseIcon, MenuIcon } from "./Icons";
-import { SITE } from "../data/site";
+import { HAS_BACKEND, SITE } from "../data/site";
 import { categoryHref, serviceCategories, serviceHref } from "../data/services";
 
 type Lang = "en" | "ar";
@@ -184,32 +184,34 @@ const Navbar = ({
                         </a>
                     ))}
 
-                    <div className="nav-mobile-account">
-                        {user ? (
-                            <>
-                                <span className="account-email" dir="ltr">{user.email}</span>
-                                <a href="#/admin" className="mobile-dashboard" onClick={closeMenu}>
-                                    {lang === "ar" ? "لوحة التحكم" : "Dashboard"}
-                                </a>
-                                <button type="button" onClick={() => { logout(); closeMenu(); }}>
-                                    {lang === "ar" ? "تسجيل الخروج" : "Log out"}
-                                </button>
-                            </>
-                        ) : (
-                            <>
-                                <button type="button" onClick={() => { closeMenu(); onAuth("login"); }}>
-                                    {lang === "ar" ? "تسجيل الدخول" : "Log in"}
-                                </button>
-                                <button type="button" className="solid" onClick={() => { closeMenu(); onAuth("register"); }}>
-                                    {lang === "ar" ? "إنشاء حساب" : "Create account"}
-                                </button>
-                            </>
-                        )}
-                    </div>
+                    {HAS_BACKEND && (
+                        <div className="nav-mobile-account">
+                            {user ? (
+                                <>
+                                    <span className="account-email" dir="ltr">{user.email}</span>
+                                    <a href="#/admin" className="mobile-dashboard" onClick={closeMenu}>
+                                        {lang === "ar" ? "لوحة التحكم" : "Dashboard"}
+                                    </a>
+                                    <button type="button" onClick={() => { logout(); closeMenu(); }}>
+                                        {lang === "ar" ? "تسجيل الخروج" : "Log out"}
+                                    </button>
+                                </>
+                            ) : (
+                                <>
+                                    <button type="button" onClick={() => { closeMenu(); onAuth("login"); }}>
+                                        {lang === "ar" ? "تسجيل الدخول" : "Log in"}
+                                    </button>
+                                    <button type="button" className="solid" onClick={() => { closeMenu(); onAuth("register"); }}>
+                                        {lang === "ar" ? "إنشاء حساب" : "Create account"}
+                                    </button>
+                                </>
+                            )}
+                        </div>
+                    )}
                 </nav>
 
                 <div className="nav-actions">
-                    {user ? (
+                    {HAS_BACKEND && (user ? (
                         <div className="account">
                             <span className="account-avatar" aria-hidden="true">
                                 {user.email.charAt(0).toUpperCase()}
@@ -231,7 +233,7 @@ const Navbar = ({
                                 {lang === "ar" ? "إنشاء حساب" : "Sign up"}
                             </button>
                         </div>
-                    )}
+                    ))}
 
                     <button
                         className="lang-btn"

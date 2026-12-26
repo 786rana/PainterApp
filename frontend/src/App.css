@@ -433,28 +433,6 @@ img {
   to { opacity: 1; transform: translateY(0); }
 }
 
-.hero-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  background: rgba(255, 255, 255, 0.12);
-  backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  padding: 8px 18px;
-  border-radius: 999px;
-  font-size: 14px;
-  font-weight: 500;
-  margin-bottom: 22px;
-}
-
-.hero-badge .dot {
-  width: 8px;
-  height: 8px;
-  background: var(--accent);
-  border-radius: 50%;
-  animation: pulse 2s infinite;
-}
-
 @keyframes pulse {
   0%, 100% { opacity: 1; }
   50% { opacity: 0.5; }
@@ -1065,61 +1043,6 @@ img {
 }
 
 /* ================= CTA ================= */
-.cta {
-  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
-  padding: 90px 24px;
-  text-align: center;
-  color: #fff;
-  position: relative;
-  overflow: hidden;
-}
-
-.cta::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.06'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
-  opacity: 0.5;
-}
-
-.cta-inner {
-  position: relative;
-  max-width: 600px;
-  margin: 0 auto;
-}
-
-.cta h2 {
-  font-size: clamp(26px, 4vw, 36px);
-  font-weight: 700;
-  margin-bottom: 14px;
-}
-
-.cta p {
-  font-size: 17px;
-  opacity: 0.92;
-  margin-bottom: 28px;
-}
-
-.cta .btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  background: var(--dark);
-  color: #fff;
-  padding: 16px 32px;
-  border-radius: 12px;
-  text-decoration: none;
-  font-weight: 600;
-  font-size: 16px;
-  transition: transform var(--transition), box-shadow var(--transition);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
-}
-
-.cta .btn:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
-}
-
 /* ================= CONTACT ================= */
 .contact {
   background: var(--bg);
@@ -1176,26 +1099,6 @@ img {
 
 .contact-card a:hover {
   color: var(--primary);
-}
-
-.whatsapp {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 32px;
-  background: var(--accent);
-  color: #fff;
-  padding: 14px 28px;
-  border-radius: 12px;
-  text-decoration: none;
-  font-weight: 600;
-  transition: transform var(--transition), background var(--transition);
-  box-shadow: 0 6px 20px rgba(37, 211, 102, 0.3);
-}
-
-.whatsapp:hover {
-  background: var(--accent-dark);
-  transform: translateY(-3px);
 }
 
 /* ================= MAP ================= */
@@ -1555,7 +1458,9 @@ button:focus-visible {
 /* SVG icons inherit text colour and sit inline with text */
 .contact-icon svg { width: 26px; height: 26px; color: var(--primary); }
 .floating-whatsapp svg { width: 30px; height: 30px; }
-.whatsapp svg, .whatsapp-btn svg, .btn svg, .footer-box p svg { vertical-align: -0.15em; margin-inline-end: 4px; }
+.whatsapp-btn svg,
+.btn svg,
+.footer-box p svg { vertical-align: -0.15em; margin-inline-end: 4px; }
 .menu-btn svg { width: 24px; height: 24px; }
 
 /* Keep phone numbers readable in RTL */

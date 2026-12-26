@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { BRAND_NAME, heroImages, imageAlt } from "../data/services";
+import { heroImages, imageAlt } from "../data/services";
 
 const slides = [
     {
@@ -54,13 +54,6 @@ const HeroSlider = ({ lang }: { lang: Lang }) => {
 
             <div className="hero-overlay">
                 <div className="hero-content" key={index}>
-                    <div className="hero-badge">
-                        <span className="dot" />
-                        {lang === "ar"
-                            ? `${BRAND_NAME.ar} — خدمات دهان موثوقة في السعودية`
-                            : `${BRAND_NAME.en} — Trusted Painting Services in Saudi Arabia`}
-                    </div>
-
                     <h1>
                         {slide[lang]}{" "}
                         <span>{slide.highlight[lang]}</span>
@@ -73,11 +66,11 @@ const HeroSlider = ({ lang }: { lang: Lang }) => {
                     </p>
 
                     <div className="hero-actions">
-                        <a className="hero-btn" href="#contact">
+                        <a className="hero-btn" href="#quote">
                             {lang === "ar" ? "احصل على عرض سعر" : "Get Free Quote"}
                         </a>
-                        <a className="hero-btn-outline" href="#services">
-                            {lang === "ar" ? "استعرض خدماتنا" : "View Services"}
+                        <a className="hero-btn-outline" href="#work">
+                            {lang === "ar" ? "شاهد أعمالنا" : "See Our Work"}
                         </a>
                     </div>
 
