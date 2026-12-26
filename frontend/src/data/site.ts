@@ -1,3 +1,6 @@
+/** Off for website-only hosting: contact form, accounts, dashboard and saved projects need the API. */
+export const HAS_BACKEND = false;
+
 export const SITE = {
     phoneDisplay: "+966 597507224",
     phoneHref: "tel:+966597507224",

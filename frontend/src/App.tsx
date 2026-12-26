@@ -16,7 +16,7 @@ import { useReveal } from "./hooks/useScrollEffects";
 import { getProjects } from "./api/projectApi";
 import Admin from "./pages/Admin";
 import type { Project } from "./types/project";
-import { SITE, whatsappQuoteHref } from "./data/site";
+import { HAS_BACKEND, SITE, whatsappQuoteHref } from "./data/site";
 import { categoryLabel, imageAlt, projects, serviceCategories } from "./data/services";
 
 const whyItems = [
@@ -154,7 +154,7 @@ const App = () => {
     const closeAuth = useCallback(() => setAuthMode(null), []);
 
     const [route, setRoute] = useState(() => window.location.hash);
-    const isAdminRoute = route === "#/admin";
+    const isAdminRoute = HAS_BACKEND && route === "#/admin";
     const [apiProjects, setApiProjects] = useState<Project[]>([]);
 
     useReveal(`${lang}-${isAdminRoute}`);
@@ -168,6 +168,7 @@ const App = () => {
     // Projects added in the dashboard replace the sample gallery. If the API is
     // unreachable (e.g. a static deployment) the sample gallery stays.
     useEffect(() => {
+        if (!HAS_BACKEND) return;
         getProjects().then(setApiProjects).catch(() => setApiProjects([]));
     }, []);
 
@@ -437,7 +438,7 @@ const App = () => {
                             </a>
                         </div>
                     </div>
-                    <ContactForm lang={lang} />
+                    {HAS_BACKEND && <ContactForm lang={lang} />}
                 </div>
             </section>
 

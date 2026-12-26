@@ -840,25 +840,6 @@ html[lang="ar"] .section-header h2 {
   box-shadow: 0 0 0 4px rgba(242, 106, 0, 0.15);
 }
 
-.contact-form-status {
-  min-height: 24px;
-  margin-bottom: 10px;
-  font-size: 14px;
-}
-
-.contact-form-status .ok {
-  color: #067647;
-}
-
-.contact-form-status .bad {
-  color: #b42318;
-}
-
-.contact-form-status a {
-  color: inherit;
-  font-weight: 600;
-}
-
 /* gallery tag can hold longer text from the dashboard */
 .gallery-tag {
   max-width: 100%;
